@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-condensed: "Anton", "Impact", "Arial Narrow", sans-serif;
+    --font-serif: "Cormorant Garamond", "Georgia", serif;
+    --noolam-maroon: #7a1224;
+    --noolam-maroon-dark: #380912;
+    --noolam-gold: #d4a64a;
+    --noolam-gold-light: #e5c377;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #141210;
+    overflow-x: hidden;
+  }
+}
+
+.font-condensed {
+  font-family: var(--font-condensed);
+}
+
+.font-serif-brand {
+  font-family: var(--font-serif);
+}
+
+/* Maroon-to-gold gradient text */
+.text-maroon-gold {
+  background: linear-gradient(90deg, #7a1224 0%, #b55d35 45%, #d9a74a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gold-to-maroon gradient text */
+.text-gold-maroon {
+  background: linear-gradient(90deg, #d9a74a 0%, #a53c30 55%, #7a1224 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Ticker marquee animation */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Vertical scrolling lifestyle columns for Muse Film */
+@keyframes scrollUp {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes scrollDown {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.animate-scroll-up {
+  animation: scrollUp 34s linear infinite;
+}
+
+.animate-scroll-down {
+  animation: scrollDown 34s linear infinite;
+}
+
+/* Soft Ken Burns motion for film & reels */
+@keyframes kenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1%, -1%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurns 16s ease-in-out infinite;
+}
+
+/* Subtle scrollbar hiding for carousels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
